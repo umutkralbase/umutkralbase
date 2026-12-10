@@ -1,0 +1,45 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s1-stage { position: absolute; inset: 0; background: #0a0a0a; overflow: hidden; }
+    #s1-lines { position: absolute; inset: 0; }
+    #s1-lines path { fill: none; stroke: rgba(255, 255, 255, 0.16); stroke-width: 1.5; }
+    #s1-light { position: absolute; width: 1300px; height: 1300px; left: 260px; top: 980px;
+      background: radial-gradient(circle, rgba(140,140,140,0.45) 0%, rgba(90,90,90,0.18) 38%, rgba(10,10,10,0) 70%); }
+    #s1-word { position: absolute; left: 0; right: 0; top: 560px; text-align: center;
+      font-family: Inter, sans-serif; font-weight: 900; font-size: 150px; line-height: 1;
+      letter-spacing: -0.03em; color: #ffffff; }
+    #s1-word span { display: inline-block; }
+    #s1-sub { position: absolute; left: 0; right: 0; top: 760px; text-align: center;
+      font-family: Inter, sans-serif; font-weight: 400; font-size: 50px; color: #9a9a9a; }
+    #s1-sub span { display: inline-block; }
+  </style>
+  <div id="root" data-composition-id="s1" data-width="1080" data-height="1920">
+    <div id="s1-stage">
+      <div id="s1-light" data-layout-allow-overflow></div>
+      <svg id="s1-lines" data-layout-allow-overflow width="1080" height="1920" viewBox="0 0 1080 1920">
+        <path id="s1-l1" pathLength="100" d="M -40 520 L 300 520 L 560 260 L 1120 260" />
+        <path id="s1-l2" pathLength="100" d="M -40 1260 L 380 1260 L 640 1520 L 1120 1520" />
+        <path id="s1-l3" pathLength="100" d="M 1120 640 L 860 640 L 600 380 L 600 -40" />
+        <path id="s1-l4" pathLength="100" d="M -40 1700 L 260 1400 L 260 1180" />
+      </svg>
+      <h1 id="s1-word"><span>D</span><span>İ</span><span>K</span><span>K</span><span>A</span><span>T</span></h1>
+      <p id="s1-sub"><span>Bir</span> <span>saniyede</span> <span>kazanılır.</span></p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // Kapak: kelime frame 0'da ekranda; harf aralığı 0.7 s'de oturur ve sabit kalır
+      gsap.utils.toArray("#s1-word span").forEach((el, i) => {
+        tl.fromTo(el, { x: (i - 2.5) * 34 }, { x: 0, duration: 0.7, ease: "expo.out" }, 0);
+      });
+      tl.fromTo("#s1-lines path", { strokeDasharray: "100 120", strokeDashoffset: 110 },
+        { strokeDashoffset: 0, duration: 1.4, ease: "power2.inOut", stagger: 0.12 }, 0);
+      tl.fromTo("#s1-light", { opacity: 0.4, x: 120 }, { opacity: 1, x: 0, duration: 2.2, ease: "power2.out" }, 0);
+      tl.fromTo("#s1-sub span", { opacity: 0, filter: "blur(6px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out", stagger: 0.09 }, 0.55);
+      window.__timelines["s1"] = tl;
+    })();
+  </script>
+</template>

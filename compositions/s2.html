@@ -1,0 +1,66 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s2-stage { position: absolute; inset: 0; background: #ffffff; overflow: hidden; }
+    #s2-dial { position: absolute; left: 0; top: 0; }
+    #s2-ticks line { stroke: #b5b5b5; stroke-width: 3; }
+    #s2-ticks line.major { stroke: #0a0a0a; stroke-width: 7; }
+    #s2-face { fill: #f4f4f4; stroke: #0a0a0a; stroke-width: 6; }
+    #s2-arc { fill: none; stroke: #0a0a0a; stroke-width: 14; stroke-linecap: round; }
+    #s2-text { position: absolute; left: 0; right: 0; top: 985px; text-align: center; color: #0a0a0a; }
+    #s2-a { display: block; font-family: Inter, sans-serif; font-weight: 400; font-size: 52px; color: #8a8a8a; }
+    #s2-b { display: block; margin-top: 4px; font-family: "Playfair Display", serif; font-style: italic;
+      font-weight: 400; font-size: 104px; line-height: 1.05; letter-spacing: -0.01em; }
+  </style>
+  <div id="root" data-composition-id="s2" data-width="1080" data-height="1920">
+    <div id="s2-stage">
+      <svg id="s2-dial" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <g transform="translate(540 600) scale(0.87) translate(-540 -640)">
+        <circle id="s2-face" cx="540" cy="640" r="390" />
+        <g id="s2-ticks"></g>
+        <circle id="s2-arc" cx="540" cy="640" r="300" pathLength="100" transform="rotate(-90 540 640)" />
+        <g id="s2-hand">
+          <path d="M 534 700 L 540 330 L 546 700 Z" fill="#0a0a0a" />
+          <rect x="531" y="300" width="18" height="36" rx="4" fill="#0a0a0a" />
+          <circle cx="540" cy="640" r="26" fill="#0a0a0a" />
+          <circle cx="540" cy="640" r="9" fill="#ffffff" />
+        </g>
+        <rect x="515" y="200" width="50" height="40" rx="6" fill="#0a0a0a" />
+        <rect x="500" y="180" width="80" height="26" rx="8" fill="#0a0a0a" />
+        </g>
+      </svg>
+      <p id="s2-text"><span id="s2-a">Çünkü</span><span id="s2-b">her saniye</span></p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // Çentikler: deterministik, sabit sayıda; zaman çizelgesinden önce kurulur
+      const g = document.getElementById("s2-ticks");
+      for (let i = 0; i < 60; i++) {
+        const a = (i / 60) * Math.PI * 2;
+        const major = i % 5 === 0;
+        const r1 = major ? 330 : 350, r2 = 372;
+        const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        l.setAttribute("x1", 540 + Math.sin(a) * r1); l.setAttribute("y1", 640 - Math.cos(a) * r1);
+        l.setAttribute("x2", 540 + Math.sin(a) * r2); l.setAttribute("y2", 640 - Math.cos(a) * r2);
+        if (major) l.setAttribute("class", "major");
+        g.appendChild(l);
+      }
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s2-stage", { clipPath: "circle(0px at 540px 960px)" },
+        { clipPath: "circle(1150px at 540px 960px)", duration: 0.45, ease: "power3.inOut" }, 0);
+      tl.fromTo("#s2-dial", { scale: 1.12, transformOrigin: "540px 600px" },
+        { scale: 1, duration: 0.8, ease: "expo.out" }, 0.05);
+      tl.set("#s2-hand", { rotation: 0, svgOrigin: "540 640" }, 0);
+      tl.set("#s2-arc", { strokeDasharray: "0 100" }, 0);
+      // 4 tik: her biri 6 saniyelik adım, kısa yay ile oturur
+      [0.9, 1.5, 2.1, 2.7].forEach((t, i) => {
+        tl.to("#s2-hand", { rotation: (i + 1) * 36, duration: 0.14, ease: "back.out(2.2)" }, t);
+        tl.to("#s2-arc", { strokeDasharray: ((i + 1) * 10) + " 100", duration: 0.14, ease: "power3.out" }, t);
+      });
+      tl.fromTo("#s2-a", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 0.45);
+      tl.fromTo("#s2-b", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.75);
+      window.__timelines["s2"] = tl;
+    })();
+  </script>
+</template>

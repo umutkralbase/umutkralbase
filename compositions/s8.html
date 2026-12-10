@@ -1,0 +1,33 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s8-stage { position: absolute; inset: 0; background: #ffffff; overflow: hidden; }
+    #s8-a { position: absolute; left: 0; right: 0; top: 490px; text-align: center;
+      font-family: Inter, sans-serif; font-weight: 400; font-size: 58px; color: #8a8a8a; }
+    #s8-a span { display: inline-block; }
+    #s8-b { position: absolute; left: 0; right: 0; top: 640px; text-align: center;
+      font-family: Inter, sans-serif; font-weight: 900; font-size: 160px; line-height: 1; letter-spacing: -0.04em; color: #0a0a0a; }
+    #s8-svg { position: absolute; left: 0; top: 0; }
+    #s8-ellipse { fill: none; stroke: #0a0a0a; stroke-width: 6; stroke-linecap: round; }
+  </style>
+  <div id="root" data-composition-id="s8" data-width="1080" data-height="1920">
+    <div id="s8-stage">
+      <p id="s8-a"><span>Netlik</span> <span>bir</span> <span>avantaj</span> <span>değil.</span></p>
+      <h2 id="s8-b">Güçtür.</h2>
+      <svg id="s8-svg" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore>
+        <path id="s8-ellipse" pathLength="100"
+          d="M 860 680 C 820 610 600 602 440 620 C 270 640 150 690 160 765 C 172 840 330 880 540 874 C 760 868 920 828 916 750 C 912 690 820 650 690 640" />
+      </svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s8-stage", { clipPath: "inset(100% 0px 0px 0px)" }, { clipPath: "inset(0% 0px 0px 0px)", duration: 0.42, ease: "power3.inOut" }, 0);
+      tl.fromTo("#s8-a span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.09 }, 0.3);
+      tl.fromTo("#s8-b", { opacity: 0, scale: 1.25, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, 1.25);
+      tl.fromTo("#s8-ellipse", { strokeDasharray: "100 120", strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: 0.55, ease: "power2.inOut" }, 1.7);
+      window.__timelines["s8"] = tl;
+    })();
+  </script>
+</template>

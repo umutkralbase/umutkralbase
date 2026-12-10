@@ -1,0 +1,42 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s7-stage { position: absolute; inset: 0; background: #0a0a0a; overflow: hidden; }
+    #s7-light { position: absolute; width: 1400px; height: 1400px; left: -520px; top: -420px;
+      background: radial-gradient(circle, rgba(120,120,120,0.35) 0%, rgba(80,80,80,0.12) 40%, rgba(10,10,10,0) 70%); }
+    .s7-pill { position: absolute; padding: 0 38px; height: 92px; line-height: 88px; border-radius: 46px;
+      font-family: Inter, sans-serif; font-weight: 700; font-size: 44px; white-space: nowrap; }
+    .s7-pill.fill { background: #ffffff; color: #0a0a0a; border: 2px solid #ffffff; }
+    .s7-pill.line { background: transparent; color: #ffffff; border: 2px solid #ffffff; }
+    #s7-p1 { left: 140px; top: 560px; }
+    #s7-p2 { left: 452px; top: 560px; }
+    #s7-p3 { left: 140px; top: 680px; }
+    #s7-p4 { left: 190px; top: 800px; }
+    #s7-p5 { left: 140px; top: 920px; }
+    #s7-p6 { left: 210px; top: 1040px; }
+  </style>
+  <div id="root" data-composition-id="s7" data-width="1080" data-height="1920">
+    <div id="s7-stage">
+      <div id="s7-light" data-layout-allow-overflow></div>
+      <div id="s7-p1" class="s7-pill fill">Daha net.</div>
+      <div id="s7-p2" class="s7-pill line">Daha keskin.</div>
+      <div id="s7-p3" class="s7-pill line">Daha bilinçli.</div>
+      <div id="s7-p4" class="s7-pill fill">Sürtünmeyi kaldırır.</div>
+      <div id="s7-p5" class="s7-pill fill">Anlamayı hızlandırır.</div>
+      <div id="s7-p6" class="s7-pill line">Kararı kolaylaştırır.</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s7-stage", { clipPath: "circle(0px at 540px 1000px)" }, { clipPath: "circle(1250px at 540px 1000px)", duration: 0.45, ease: "power3.inOut" }, 0);
+      ["#s7-p1", "#s7-p2", "#s7-p3", "#s7-p4", "#s7-p5", "#s7-p6"].forEach((id, i) => {
+        // Kamçı girişi: sağdan bulanık gelir, 0.13 s'de netleşir
+        tl.fromTo(id, { opacity: 0, x: 140, filter: "blur(10px)" },
+          { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.38, ease: "expo.out" }, 0.3 + i * 0.5);
+      });
+      tl.fromTo("#s7-light", { x: 0 }, { x: 220, duration: 3.6, ease: "power1.inOut" }, 0.2);
+      window.__timelines["s7"] = tl;
+    })();
+  </script>
+</template>

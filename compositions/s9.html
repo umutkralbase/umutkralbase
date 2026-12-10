@@ -1,0 +1,47 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s9-stage { position: absolute; inset: 0; background: #0a0a0a; overflow: hidden; }
+    #s9-lines { position: absolute; inset: 0; }
+    #s9-lines path { fill: none; stroke: rgba(255, 255, 255, 0.16); stroke-width: 1.5; }
+    #s9-light { position: absolute; width: 1500px; height: 1500px; left: 200px; top: 760px;
+      background: radial-gradient(circle, rgba(170,170,170,0.5) 0%, rgba(100,100,100,0.2) 38%, rgba(10,10,10,0) 70%); }
+    #s9-logo { position: absolute; left: 140px; top: 690px; width: 800px; height: 223px; }
+    #s9-mark { position: absolute; left: 0; top: 0; width: 299px; height: 223px; }
+    #s9-word { position: absolute; left: 319px; top: 47px; width: 481px; height: 113px; }
+    #s9-tag { position: absolute; left: 0; right: 0; top: 1010px; text-align: center;
+      font-family: Inter, sans-serif; font-weight: 400; font-size: 46px; color: #bdbdbd; }
+  </style>
+  <div id="root" data-composition-id="s9" data-width="1080" data-height="1920">
+    <div id="s9-stage">
+      <div id="s9-light" data-layout-allow-overflow></div>
+      <svg id="s9-lines" data-layout-allow-overflow width="1080" height="1920" viewBox="0 0 1080 1920">
+        <path pathLength="100" d="M -40 560 L 330 560 L 560 330 L 1120 330" />
+        <path pathLength="100" d="M -40 1240 L 420 1240 L 660 1480 L 1120 1480" />
+        <path pathLength="100" d="M 1120 760 L 900 760 L 640 500 L 640 -40" />
+        <path pathLength="100" d="M -40 1760 L 300 1420 L 300 1240" />
+        <path pathLength="100" d="M 1120 1080 L 820 1380 L 820 1960" />
+      </svg>
+      <div id="s9-logo">
+        <img id="s9-mark" src="assets/xstudio-mark.png" alt="X" />
+        <img id="s9-word" src="assets/xstudio-word.png" alt="studio" />
+      </div>
+      <p id="s9-tag">Dikkat çeken içerikler.</p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s9-lines path", { strokeDasharray: "100 120", strokeDashoffset: 110 },
+        { strokeDashoffset: 0, duration: 1.2, ease: "power2.inOut", stagger: 0.08 }, 0);
+      tl.fromTo("#s9-light", { opacity: 0, x: 200 }, { opacity: 1, x: 0, duration: 1.6, ease: "power2.out" }, 0.3);
+      // X işareti impact anında oturur (film zamanı 25.3)
+      tl.fromTo("#s9-mark", { opacity: 0, scale: 1.7, filter: "blur(18px)" },
+        { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 0.3);
+      tl.fromTo("#s9-word", { clipPath: "inset(0px 100% 0px 0px)", x: -40 },
+        { clipPath: "inset(0px 0% 0px 0px)", x: 0, duration: 0.55, ease: "expo.out" }, 0.62);
+      tl.fromTo("#s9-tag", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power4.out" }, 0.85);
+      window.__timelines["s9"] = tl;
+    })();
+  </script>
+</template>

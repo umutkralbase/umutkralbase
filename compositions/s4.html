@@ -1,0 +1,47 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s4-stage { position: absolute; inset: 0; background: #ffffff; overflow: hidden; }
+    #s4-svg { position: absolute; left: 0; top: 0; }
+    #s4-track { fill: none; stroke: #e6e6e6; stroke-width: 22; }
+    #s4-ring { fill: none; stroke: #0a0a0a; stroke-width: 22; stroke-linecap: round; }
+    .s4-n { position: absolute; left: 0; right: 0; top: 590px; height: 320px; text-align: center;
+      font-family: Inter, sans-serif; font-weight: 900; font-size: 300px; line-height: 320px;
+      letter-spacing: -0.04em; color: #0a0a0a; opacity: 0; }
+    #s4-text { position: absolute; left: 0; right: 0; top: 1100px; text-align: center;
+      font-family: Inter, sans-serif; color: #0a0a0a; }
+    #s4-a { display: block; font-weight: 700; font-size: 60px; }
+    #s4-b { display: block; margin-top: 10px; font-weight: 400; font-size: 46px; color: #8a8a8a; }
+  </style>
+  <div id="root" data-composition-id="s4" data-width="1080" data-height="1920">
+    <div id="s4-stage">
+      <svg id="s4-svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <circle id="s4-track" cx="540" cy="750" r="270" />
+        <circle id="s4-ring" cx="540" cy="750" r="270" pathLength="100" transform="rotate(-90 540 750)" />
+      </svg>
+      <div id="s4-n3" class="s4-n">3</div>
+      <div id="s4-n2" class="s4-n">2</div>
+      <div id="s4-n1" class="s4-n">1</div>
+      <p id="s4-text"><span id="s4-a">İlk izlenim</span><span id="s4-b">bu kadar sürer.</span></p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s4-stage", { clipPath: "circle(0px at 540px 1045px)" },
+        { clipPath: "circle(1250px at 540px 1045px)", duration: 0.45, ease: "power3.inOut" }, 0);
+      tl.fromTo("#s4-svg", { scale: 0.86, transformOrigin: "540px 750px" }, { scale: 1, duration: 0.6, ease: "expo.out" }, 0.1);
+      tl.fromTo("#s4-ring", { strokeDasharray: "100 0" }, { strokeDasharray: "0 100", duration: 2.4, ease: "none" }, 0.35);
+      // Rakam değişimleri: sert vuruş, kısa bulanıklık açılımı
+      const steps = [["#s4-n3", 0.35], ["#s4-n2", 1.15], ["#s4-n1", 1.95]];
+      steps.forEach(([id, t], i) => {
+        tl.fromTo(id, { opacity: 0, scale: 1.25, filter: "blur(10px)" },
+          { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.25, ease: "expo.out" }, t);
+        if (i < 2) tl.to(id, { opacity: 0, scale: 0.8, filter: "blur(8px)", duration: 0.12, ease: "power3.in" }, steps[i + 1][1] - 0.1);
+      });
+      tl.fromTo("#s4-a", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 0.6);
+      tl.fromTo("#s4-b", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 0.85);
+      window.__timelines["s4"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,66 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s5-stage { position: absolute; inset: 0; background: #0a0a0a; overflow: hidden; }
+    #s5-title { position: absolute; left: 0; right: 0; top: 330px; text-align: center;
+      font-family: Inter, sans-serif; font-weight: 700; font-size: 64px; letter-spacing: -0.02em; color: #ffffff; }
+    #s5-svg { position: absolute; left: 0; top: 0; }
+    .s5-hex { fill: #ffffff; }
+    .s5-icon { fill: none; stroke: #0a0a0a; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+    .s5-line { fill: none; stroke: #8a8a8a; stroke-width: 3; }
+    .s5-label { position: absolute; font-family: Inter, sans-serif; font-weight: 700; font-size: 44px; color: #ffffff; white-space: nowrap; }
+    #s5-la { left: 130px; top: 500px; }
+    #s5-lb { right: 192px; top: 500px; text-align: right; }
+    #s5-lc { left: 0; right: 0; top: 1236px; text-align: center; }
+  </style>
+  <div id="root" data-composition-id="s5" data-width="1080" data-height="1920">
+    <div id="s5-stage">
+      <h2 id="s5-title">Her kaçan saniye:</h2>
+      <svg id="s5-svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <!-- bağlantı çizgileri -->
+        <path id="s5-ca" class="s5-line" pathLength="100" d="M 410 700 L 410 640 L 330 575" />
+        <path id="s5-cb" class="s5-line" pathLength="100" d="M 670 700 L 670 640 L 750 575" />
+        <path id="s5-cc" class="s5-line" pathLength="100" d="M 540 1192 L 540 1236" />
+        <!-- A: müşteriler -->
+        <g id="s5-ha">
+          <polygon class="s5-hex" points="410,700 528,768 528,904 410,972 292,904 292,768" />
+          <g class="s5-icon">
+            <circle cx="410" cy="806" r="20" /><path d="M 372 878 Q 372 842 410 842 Q 448 842 448 878" />
+            <circle cx="360" cy="820" r="14" /><path d="M 330 870 Q 332 848 356 846" />
+            <circle cx="460" cy="820" r="14" /><path d="M 490 870 Q 488 848 464 846" />
+          </g>
+        </g>
+        <!-- B: ivme -->
+        <g id="s5-hb">
+          <polygon class="s5-hex" points="670,700 788,768 788,904 670,972 552,904 552,768" />
+          <g class="s5-icon">
+            <path d="M 612 884 L 650 846 L 678 870 L 728 812" /><path d="M 700 810 L 730 810 L 730 840" />
+          </g>
+        </g>
+        <!-- C: fırsat (hedef) -->
+        <g id="s5-hc">
+          <polygon class="s5-hex" points="540,920 658,988 658,1124 540,1192 422,1124 422,988" />
+          <g class="s5-icon">
+            <circle cx="540" cy="1056" r="52" /><circle cx="540" cy="1056" r="28" /><circle cx="540" cy="1056" r="6" fill="#0a0a0a" />
+          </g>
+        </g>
+      </svg>
+      <div id="s5-la" class="s5-label">Müşteri kaybı</div>
+      <div id="s5-lb" class="s5-label">İvme kaybı</div>
+      <div id="s5-lc" class="s5-label">Fırsat kaybı</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s5-title", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.05);
+      const beats = [["#s5-ha", "#s5-ca", "#s5-la", "410 836", 0.35], ["#s5-hb", "#s5-cb", "#s5-lb", "670 836", 1.05], ["#s5-hc", "#s5-cc", "#s5-lc", "540 1056", 1.75]];
+      beats.forEach(([hex, line, label, origin, t]) => {
+        tl.fromTo(hex, { scale: 0, svgOrigin: origin, opacity: 0 }, { scale: 1, svgOrigin: origin, opacity: 1, duration: 0.42, ease: "back.out(1.3)" }, t);
+        tl.fromTo(line, { strokeDasharray: "100 120", strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: 0.3, ease: "power2.inOut" }, t + 0.18);
+        tl.fromTo(label, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, t + 0.38);
+      });
+      window.__timelines["s5"] = tl;
+    })();
+  </script>
+</template>
