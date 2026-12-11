@@ -235,6 +235,16 @@
         <div class="cta" id="s4-cta">Takip et</div>
         <div class="handle" id="s4-handle">@umutkralbase</div>
       </section>
+
+      <!-- Türkçe seslendirme: her cümle kendi sahnesine ve animasyonuna hizalı -->
+      <audio id="vo-01-giris" class="clip" src="assets/vo/01-giris.m4a" data-start="2.1" data-duration="1.98" data-volume="1" data-track-index="1"></audio>
+      <audio id="vo-02-slogan" class="clip" src="assets/vo/02-slogan.m4a" data-start="6.3" data-duration="1.75" data-volume="1" data-track-index="1"></audio>
+      <audio id="vo-03-aciklama" class="clip" src="assets/vo/03-aciklama.m4a" data-start="8.3" data-duration="3.3" data-volume="1" data-track-index="1"></audio>
+      <audio id="vo-04-strateji" class="clip" src="assets/vo/04-strateji.m4a" data-start="12.5" data-duration="0.98" data-volume="1" data-track-index="1"></audio>
+      <audio id="vo-05-tasarim" class="clip" src="assets/vo/05-tasarim.m4a" data-start="13.9" data-duration="0.67" data-volume="1" data-track-index="1"></audio>
+      <audio id="vo-06-icerik" class="clip" src="assets/vo/06-icerik.m4a" data-start="15.1" data-duration="0.67" data-volume="1" data-track-index="1"></audio>
+      <audio id="vo-07-tek-cati" class="clip" src="assets/vo/07-tek-cati.m4a" data-start="16.4" data-duration="1.73" data-volume="1" data-track-index="1"></audio>
+      <audio id="vo-08-kapanis" class="clip" src="assets/vo/08-kapanis.m4a" data-start="21.0" data-duration="2.25" data-volume="1" data-track-index="1"></audio>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
@@ -253,13 +263,15 @@
 
       // Sahne 2
       tl.fromTo("#s2 .headline .line > span", { y: 140 }, { y: 0, duration: 1.0, ease, stagger: 0.18 }, 6.2);
-      tl.fromTo("#s2-sub", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.9, ease }, 7.4);
-      tl.to("#s2 > *", { opacity: 0, y: -30, duration: 0.6, ease: "power2.in", stagger: 0.08 }, 11.2);
+      tl.fromTo("#s2-sub", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.9, ease }, 8.2);
+      tl.to("#s2 > *", { opacity: 0, y: -30, duration: 0.4, ease: "power2.in", stagger: 0.08 }, 11.5);
 
       // Sahne 3
-      tl.fromTo("#s3 .pillar", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.9, ease, stagger: 0.55 }, 12.3);
+      // Her madde, seslendirmede adı okunurken gelir (12.5 / 13.9 / 15.1 sn)
+      [12.4, 13.8, 15.0].forEach((t, i) => {
+        tl.fromTo(`#s3 .pillar:nth-child(${i + 1})`, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.9, ease }, t);
+      });
       tl.fromTo("#s3 .pillars", { scale: 0.97 }, { scale: 1.03, duration: 5.8, ease: "none" }, 12.3);
-      tl.fromTo("#s3 .num", { x: 0 }, { x: 14, duration: 0.5, ease: "power2.out", stagger: 1.1, yoyo: true, repeat: 1 }, 14.4);
       tl.to("#s3 .pillar", { opacity: 0, x: 60, duration: 0.6, ease: "power2.in", stagger: 0.08 }, 18.2);
 
       // Sahne 4
