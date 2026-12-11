@@ -57,6 +57,8 @@ npx shadcn@latest add @magicui/magic-card
   - Read `references/components.md`
 - For section-level implementation patterns:
   - Read `references/recipes.md`
+- When `npx shadcn add @magicui/...` fails with HTTP 403 or `shadcn init` cannot reach ui.shadcn.com (cloud machines):
+  - Read `references/registry-fallback.md` (install the same components from the official GitHub repository)
 
 ## Quick Component Selection Heuristics
 
